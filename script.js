@@ -73,15 +73,15 @@ function startGame() {
   state.winner = null;
   state.lastResultText = "";
 
-  let p1IsChaser = true;
-  if (state.rolePref === "RUNNER") p1IsChaser = false;
-  if (state.rolePref === "RANDOM") p1IsChaser = Math.random() < 0.5;
-
   const cpuLabelMap = { EASY: "よわい", NORMAL: "ふつう", HARD: "つよい" };
   const rawP1 = document.getElementById("input-p1-name").value.trim();
   const rawP2 = document.getElementById("input-p2-name").value.trim();
 
   if (state.mode === "CPU") {
+    let p1IsChaser = true;
+    if (state.rolePref === "RUNNER") p1IsChaser = false;
+    if (state.rolePref === "RANDOM") p1IsChaser = Math.random() < 0.5;
+
     const p1Name = rawP1 || "あなた";
     const cpuName = `CPU(${cpuLabelMap[state.cpuLevel]})`;
     state.chaser = {
@@ -95,15 +95,13 @@ function startGame() {
       red: 1, black: 1, suitRed: "♦", suitBlack: "♣", selected: null
     };
   } else {
-    const p1Name = rawP1 || "プレイヤー1";
-    const p2Name = rawP2 || "プレイヤー2";
     state.chaser = {
-      name: p1IsChaser ? p1Name : p2Name,
+      name: rawP1 || "追い",
       isCpu: false,
       red: 1, black: 1, suitRed: "♥", suitBlack: "♠", selected: null
     };
     state.runner = {
-      name: !p1IsChaser ? p1Name : p2Name,
+      name: rawP2 || "逃げ",
       isCpu: false,
       red: 1, black: 1, suitRed: "♦", suitBlack: "♣", selected: null
     };
