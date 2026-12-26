@@ -34,9 +34,10 @@ function setupOptionGroup(groupId, stateKey) {
       if (groupId === "mode-select") {
         const isCpu = state.mode === "CPU";
         document.getElementById("cpu-options").style.display = isCpu ? "flex" : "none";
-        document.getElementById("p1-name-label").textContent = isCpu ? "あなたの名前（空欄可）" : "プレイヤー1の名前（空欄可）";
-        document.getElementById("input-p1-name").placeholder = isCpu ? "あなた" : "プレイヤー1";
-        document.getElementById("p2-name-wrapper").style.display = isCpu ? "none" : "block";
+        document.getElementById("role-options").style.display = isCpu ? "flex" : "none";
+        document.getElementById("p1-name-label").textContent = isCpu ? "あなたの名前（空欄可）" : "追いの名前（空欄可）";
+        document.getElementById("input-p1-name").placeholder = isCpu ? "あなた" : "追い";
+        document.getElementById("p2-name-wrapper").style.display = isCpu ? "none" : "flex";
       }
     });
   });
