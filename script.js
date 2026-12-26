@@ -32,7 +32,11 @@ function setupOptionGroup(groupId, stateKey) {
       btn.classList.add("selected");
       state[stateKey] = btn.dataset.value;
       if (groupId === "mode-select") {
-        document.getElementById("cpu-options").style.display = state.mode === "CPU" ? "flex" : "none";
+        const isCpu = state.mode === "CPU";
+        document.getElementById("cpu-options").style.display = isCpu ? "flex" : "none";
+        document.getElementById("p1-name-label").textContent = isCpu ? "あなたの名前（空欄可）" : "プレイヤー1の名前（空欄可）";
+        document.getElementById("input-p1-name").placeholder = isCpu ? "あなた" : "プレイヤー1";
+        document.getElementById("p2-name-wrapper").style.display = isCpu ? "none" : "block";
       }
     });
   });
@@ -73,26 +77,32 @@ function startGame() {
   if (state.rolePref === "RANDOM") p1IsChaser = Math.random() < 0.5;
 
   const cpuLabelMap = { EASY: "よわい", NORMAL: "ふつう", HARD: "つよい" };
+  const rawP1 = document.getElementById("input-p1-name").value.trim();
+  const rawP2 = document.getElementById("input-p2-name").value.trim();
 
   if (state.mode === "CPU") {
+    const p1Name = rawP1 || "あなた";
+    const cpuName = `CPU(${cpuLabelMap[state.cpuLevel]})`;
     state.chaser = {
-      name: p1IsChaser ? "あなた" : `CPU(${cpuLabelMap[state.cpuLevel]})`,
+      name: p1IsChaser ? p1Name : cpuName,
       isCpu: !p1IsChaser,
       red: 1, black: 1, suitRed: "♥", suitBlack: "♠", selected: null
     };
     state.runner = {
-      name: !p1IsChaser ? "あなた" : `CPU(${cpuLabelMap[state.cpuLevel]})`,
+      name: !p1IsChaser ? p1Name : cpuName,
       isCpu: p1IsChaser,
       red: 1, black: 1, suitRed: "♦", suitBlack: "♣", selected: null
     };
   } else {
+    const p1Name = rawP1 || "プレイヤー1";
+    const p2Name = rawP2 || "プレイヤー2";
     state.chaser = {
-      name: p1IsChaser ? "プレイヤー1" : "プレイヤー2",
+      name: p1IsChaser ? p1Name : p2Name,
       isCpu: false,
       red: 1, black: 1, suitRed: "♥", suitBlack: "♠", selected: null
     };
     state.runner = {
-      name: !p1IsChaser ? "プレイヤー1" : "プレイヤー2",
+      name: !p1IsChaser ? p1Name : p2Name,
       isCpu: false,
       red: 1, black: 1, suitRed: "♦", suitBlack: "♣", selected: null
     };
