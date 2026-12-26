@@ -46,6 +46,7 @@
     }
 
     header {
+      position: relative;
       text-align: center;
       padding: 12px 16px;
       background: var(--panel-bg);
@@ -63,6 +64,18 @@
       font-size: clamp(0.75rem, 2.5vw, 0.85rem);
       color: var(--text-muted);
       margin-top: 4px;
+    }
+
+    .btn-rules-top {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #334155;
+      color: #f8fafc;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      border: 1px solid #475569;
     }
 
     .screen {
@@ -142,6 +155,14 @@
 
     .btn-primary:hover:not(:disabled) {
       opacity: 0.92;
+    }
+
+    .btn-secondary {
+      background: #334155;
+      color: #f8fafc;
+      font-size: 0.95rem;
+      padding: 12px 16px;
+      width: 100%;
     }
 
     /* ステータスバー */
@@ -439,31 +460,21 @@
       font-weight: bold;
     }
 
-    .rules-summary {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      background: var(--card-surface);
-      padding: 12px;
-      border-radius: 8px;
-      line-height: 1.65;
+    /* ルールモーダル */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
     }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <h1>五十歩百歩</h1>
-      <p>赤・黒・JOKERの3択心理戦！先にどちらかの色を「K」クリアで勝利</p>
-    </header>
 
-    <!-- タイトル画面 -->
-    <section id="screen-title" class="screen active">
-      <div class="menu-group">
-        <label>対戦モード</label>
-        <div class="btn-row" id="mode-select">
-          <button class="btn-choice selected" data-value="CPU">1人用 (vs CPU)</button>
-          <button class="btn-choice" data-value="LOCAL">2人用 (同じ端末で対戦)</button>
-        </div>
-      </div>
+    .modal-overlay.active {
+      display: flex;
+    }
 
-      <div class="menu-group" id="cpu-options">
+    .modal-content {
+      background: var(--panel-bg);
