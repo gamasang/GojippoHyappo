@@ -4,477 +4,129 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>五十歩百歩 - 2人用心理戦トランプゲーム</title>
-  <style>
-    :root {
-      --bg-color: #0f172a;
-      --panel-bg: #1e293b;
-      --card-surface: #151e2e;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --red-card: #e11d48;
-      --black-card: #1e293b;
-      --accent: #f59e0b;
-      --chaser-color: #ef4444;
-      --runner-color: #3b82f6;
-      --border-color: #334155;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      display: flex;
-      justify-content: center;
-      min-height: 100dvh;
-      padding: 12px;
-      touch-action: manipulation;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 760px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    header {
-      position: relative;
-      text-align: center;
-      padding: 12px 16px;
-      background: var(--panel-bg);
-      border-radius: 12px;
-      border: 1px solid var(--border-color);
-    }
-
-    header h1 {
-      font-size: clamp(1.4rem, 4vw, 1.9rem);
-      letter-spacing: 0.18em;
-      color: var(--accent);
-    }
-
-    header p {
-      font-size: clamp(0.75rem, 2.5vw, 0.85rem);
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .btn-rules-top {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: #334155;
-      color: #f8fafc;
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      border-radius: 8px;
-      border: 1px solid #475569;
-    }
-
-    .screen {
-      display: none;
-      background: var(--panel-bg);
-      border-radius: 12px;
-      padding: clamp(16px, 4vw, 24px);
-      border: 1px solid var(--border-color);
-    }
-
-    .screen.active {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    /* タイトル画面 */
-    .menu-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .menu-group label {
-      font-weight: bold;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .btn-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 8px;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.95rem;
-      font-weight: bold;
-      transition: transform 0.1s, opacity 0.2s, background 0.2s;
-      user-select: none;
-    }
-
-    button:active:not(:disabled) {
-      transform: scale(0.96);
-    }
-
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-choice {
-      background: #273549;
-      color: var(--text-main);
-      border: 2px solid transparent;
-      min-height: 48px;
-    }
-
-    .btn-choice.selected {
-      border-color: var(--accent);
-      background: #334155;
-      color: var(--accent);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #0f172a;
-      font-size: 1.05rem;
-      padding: 14px 20px;
-      width: 100%;
-      min-height: 52px;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      opacity: 0.92;
-    }
-
-    .btn-secondary {
-      background: #334155;
-      color: #f8fafc;
-      font-size: 0.95rem;
-      padding: 12px 16px;
-      width: 100%;
-    }
-
-    /* ステータスバー */
-    .status-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: var(--card-surface);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-    }
-
-    .powerup-badge {
-      background: linear-gradient(45deg, #7c3aed, #db2777);
-      color: #fff;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: bold;
-      display: none;
-      animation: pulse 1.5s infinite;
-    }
-
-    .powerup-badge.visible {
-      display: inline-block;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.65; }
-    }
-
-    /* プレイヤー状況ボード */
-    .players-board {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .player-box {
-      background: var(--card-surface);
-      border-radius: 10px;
-      padding: 12px;
-      border-top: 4px solid #555;
-    }
-
-    .player-box.chaser {
-      border-top-color: var(--chaser-color);
-    }
-
-    .player-box.runner {
-      border-top-color: var(--runner-color);
-    }
-
-    .role-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-bottom: 8px;
-    }
-
-    .role-tag {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 0.75rem;
-      font-weight: bold;
-    }
-
-    .role-tag.chaser {
-      background: rgba(239, 68, 68, 0.2);
-      color: #fca5a5;
-    }
-
-    .role-tag.runner {
-      background: rgba(59, 130, 246, 0.2);
-      color: #93c5fd;
-    }
-
-    .player-name {
-      font-size: 0.85rem;
-      font-weight: bold;
-      color: var(--text-main);
-    }
-
-    .ranks {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-
-    .rank-pill {
-      background: #1e293b;
-      padding: 8px 4px;
-      border-radius: 8px;
-      text-align: center;
-      font-weight: bold;
-      font-size: clamp(0.95rem, 3vw, 1.15rem);
-    }
-
-    .rank-pill.red {
-      color: #fb7185;
-      border: 1px solid rgba(225, 29, 72, 0.45);
-    }
-
-    .rank-pill.black {
-      color: #e2e8f0;
-      border: 1px solid rgba(148, 163, 184, 0.45);
-    }
-
-    /* 手札選択エリア */
-    .action-area {
-      text-align: center;
-      padding: 16px 12px;
-      background: var(--card-surface);
-      border-radius: 10px;
-    }
-
-    .action-title {
-      font-size: clamp(0.95rem, 3vw, 1.1rem);
-      font-weight: bold;
-      margin-bottom: 14px;
-    }
-
-    .hand-cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(8px, 2.5vw, 16px);
-      max-width: 420px;
-      margin: 0 auto;
-    }
-
-    .card-btn {
-      aspect-ratio: 2.5 / 3.5;
-      width: 100%;
-      border-radius: 10px;
-      background: #fff;
-      color: #111;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: clamp(6px, 2vw, 10px);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
-      border: 3px solid transparent;
-    }
-
-    @media (hover: hover) {
-      .card-btn:hover {
-        transform: translateY(-6px);
-      }
-    }
-
-    .card-btn.selected {
-      border-color: var(--accent);
-      box-shadow: 0 0 16px rgba(245, 158, 11, 0.75);
-      transform: translateY(-8px);
-    }
-
-    .card-btn.red {
-      color: var(--red-card);
-    }
-
-    .card-btn.black {
-      color: var(--black-card);
-    }
-
-    .card-btn.joker {
-      background: linear-gradient(135deg, #2e1065, #581c87);
-      color: #f3e8ff;
-    }
-
-    .card-corner {
-      font-size: clamp(0.85rem, 2.8vw, 1.1rem);
-      font-weight: bold;
-      text-align: left;
-      line-height: 1.1;
-    }
-
-    .card-center {
-      font-size: clamp(1.6rem, 6vw, 2.4rem);
-      font-weight: bold;
-      line-height: 1;
-    }
-
-    .card-label {
-      font-size: clamp(0.68rem, 2.2vw, 0.8rem);
-      font-weight: bold;
-    }
-
-    /* 暗転待機（ローカル対戦用） */
-    .blind-box {
-      text-align: center;
-      padding: 40px 16px;
-      background: #090d16;
-      border-radius: 10px;
-      border: 2px dashed var(--border-color);
-    }
-
-    .blind-box h2 {
-      font-size: 1.25rem;
-      margin-bottom: 10px;
-      color: var(--accent);
-    }
-
-    .blind-box p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-      line-height: 1.5;
-    }
-
-    /* 公開（REVEAL）演出 */
-    .reveal-box {
-      text-align: center;
-      padding: 18px 12px;
-      background: var(--card-surface);
-      border-radius: 10px;
-    }
-
-    .countdown-text {
-      font-size: 2.8rem;
-      font-weight: bold;
-      color: var(--accent);
-      margin: 20px 0;
-    }
-
-    .reveal-cards {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: clamp(12px, 4vw, 28px);
-      margin: 12px 0;
-    }
-
-    .reveal-slot {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      min-width: 100px;
-    }
-
-    .revealed-card-pill {
-      font-size: clamp(1.15rem, 4vw, 1.5rem);
-      font-weight: bold;
-      background: #1e293b;
-      padding: 12px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
-      width: 100%;
-    }
-
-    .vs-badge {
-      font-size: 1.2rem;
-      font-weight: bold;
-      color: var(--text-muted);
-    }
-
-    .result-banner {
-      font-size: clamp(0.9rem, 2.8vw, 1.05rem);
-      padding: 12px;
-      border-radius: 8px;
-      background: #1e293b;
-      margin-top: 12px;
-      line-height: 1.6;
-    }
-
-    /* バトルログ */
-    .log-box {
-      background: #090d16;
-      border-radius: 8px;
-      padding: 10px 12px;
-      max-height: 140px;
-      overflow-y: auto;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .log-entry {
-      border-bottom: 1px solid #1e293b;
-      padding-bottom: 4px;
-      line-height: 1.4;
-    }
-
-    .log-entry:first-child {
-      color: var(--text-main);
-      font-weight: bold;
-    }
-
-    /* ルールモーダル */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      z-index: 1000;
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-    }
-
-    .modal-overlay.active {
-      display: flex;
-    }
-
-    .modal-content {
-      background: var(--panel-bg);
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>五十歩百歩</h1>
+      <p>赤・黒・JOKERの3択心理戦！</p>
+      <button type="button" class="btn-rules-top" id="btn-open-rules">📖 ルール</button>
+    </header>
+
+    <!-- タイトル画面 -->
+    <section id="screen-title" class="screen active">
+      <div class="menu-group">
+        <label>対戦モード</label>
+        <div class="btn-row" id="mode-select">
+          <button type="button" class="btn-choice selected" data-value="CPU">1人用 (vs CPU)</button>
+          <button type="button" class="btn-choice" data-value="LOCAL">2人用 (同じ端末で対戦)</button>
+        </div>
+      </div>
+
+      <div class="menu-group" id="cpu-options">
+        <label>CPUの強さ</label>
+        <div class="btn-row" id="cpu-level-select">
+          <button type="button" class="btn-choice" data-value="EASY">よわい</button>
+          <button type="button" class="btn-choice selected" data-value="NORMAL">ふつう</button>
+          <button type="button" class="btn-choice" data-value="HARD">つよい</button>
+        </div>
+      </div>
+
+      <div class="menu-group" id="role-options">
+        <label>あなたの役割（2人対戦時はP1の役割）</label>
+        <div class="btn-row" id="role-select">
+          <button type="button" class="btn-choice selected" data-value="RANDOM">ジャンケン (ランダム)</button>
+          <button type="button" class="btn-choice" data-value="CHASER">追い（一致で前進）</button>
+          <button type="button" class="btn-choice" data-value="RUNNER">逃げ（不一致で前進）</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="btn-start">ゲーム開始</button>
+      <button type="button" class="btn-secondary" id="btn-open-rules-main">📖 ルール・遊び方を見る</button>
+    </section>
+
+    <!-- メインゲーム画面 -->
+    <section id="screen-game" class="screen">
+      <div class="status-bar">
+        <span id="turn-display" style="font-weight:bold;">ターン 1</span>
+        <span id="powerup-badge" class="powerup-badge">🔥 終盤JOKER強化有効</span>
+        <button type="button" id="btn-quit" class="btn-small">タイトルへ</button>
+      </div>
+
+      <div class="players-board">
+        <div class="player-box chaser">
+          <div class="role-header">
+            <span class="role-tag chaser">追い（一致で前進）</span>
+            <span class="player-name" id="chaser-name">あなた</span>
+          </div>
+          <div class="ranks">
+            <div class="rank-pill red" id="chaser-red">♥ A</div>
+            <div class="rank-pill black" id="chaser-black">♠ A</div>
+          </div>
+        </div>
+
+        <div class="player-box runner">
+          <div class="role-header">
+            <span class="role-tag runner">逃げ（不一致で前進）</span>
+            <span class="player-name" id="runner-name">CPU</span>
+          </div>
+          <div class="ranks">
+            <div class="rank-pill red" id="runner-red">♦ A</div>
+            <div class="rank-pill black" id="runner-black">♣ A</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="phase-container"></div>
+
+      <div class="log-box" id="battle-log"></div>
+    </section>
+  </div>
+
+  <!-- ルールモーダル -->
+  <div class="modal-overlay" id="rules-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>📖 『五十歩百歩』ルール説明</h2>
+        <button type="button" class="modal-close" id="btn-close-rules">✕</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <h3>1. 勝利条件</h3>
+          <p>赤と黒の2つの数字を「A → 2 → … → K」と進めていき、<strong>どちらか一方の「K」を出して判定に成功（クリア）した方</strong>の勝ちです。</p>
+        </div>
+        <div>
+          <h3>2. 手札と基本の流れ</h3>
+          <ul>
+            <li>お互い常に<strong>「赤」「黒」「JOKER」の3枚</strong>を持っています。</li>
+            <li>同時に1枚を選んで場に出し、同じ種類か違う種類かで勝敗が決まります（出したカードは手札に戻ります）。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>3. 「追い」と「逃げ」の判定</h3>
+          <ul>
+            <li><strong>【同じ種類が出た場合】→「追い」の成功！</strong><br>
+            ・赤同士／黒同士：<strong>追い</strong>のその色の数字が <strong>+1</strong> 前進。<br>
+            ・JOKER同士：<strong>逃げ</strong>の一番進んでいる色を <strong>-2</strong> 後退（A未満にはならない）。</li>
+            <li><strong>【違う種類が出た場合】→「逃げ」の成功！</strong><br>
+            ・逃げが赤／黒を出していた：<strong>逃げ</strong>のその色の数字が <strong>+1</strong> 前進。<br>
+            ・逃げがJOKERを出していた：<strong>追い</strong>の一番進んでいる色を <strong>-1</strong> 後退（A未満にはならない）。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>4. 終盤JOKER強化（逆転ルール）</h3>
+          <p>相手が<strong>「J・Q・K」のいずれか</strong>を持っている状態でJOKER効果を発動すると、相手を後退させるだけでなく、<strong>自分の数字が低い方の色も +1 前進</strong>します！</p>
+        </div>
+        <div>
+          <h3>5. 補足（同点時の対象選択）</h3>
+          <p>相手の赤と黒が同じ数字で並んでいる時にマイナス効果を発動した場合、<strong>発動した側の「数字が低い方の色」と同じ色</strong>が自動で選ばれます（全員すべて同じ数字ならランダム）。</p>
+        </div>
+        <button type="button" class="btn-primary" id="btn-close-rules-bottom">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
