@@ -34,7 +34,7 @@
       </div>
 
       <div class="menu-group" id="role-options">
-        <label>あなたの役割（2人対戦時はP1の役割）</label>
+        <label>あなたの役割</label>
         <div class="btn-row" id="role-select">
           <button type="button" class="btn-choice selected" data-value="RANDOM">ジャンケン (ランダム)</button>
           <button type="button" class="btn-choice" data-value="CHASER">追い（一致で前進）</button>
@@ -45,9 +45,9 @@
       <div class="menu-group" id="name-options">
         <label id="p1-name-label">あなたの名前（空欄可）</label>
         <input type="text" id="input-p1-name" class="text-input" placeholder="あなた" maxlength="12" />
-        <div id="p2-name-wrapper" style="display: none; margin-top: 6px;">
-          <label>プレイヤー2の名前（空欄可）</label>
-          <input type="text" id="input-p2-name" class="text-input" placeholder="プレイヤー2" maxlength="12" style="margin-top: 6px; width: 100%;" />
+        <div id="p2-name-wrapper" style="display: none; flex-direction: column; gap: 8px; margin-top: 6px;">
+          <label>逃げの名前（空欄可）</label>
+          <input type="text" id="input-p2-name" class="text-input" placeholder="逃げ" maxlength="12" />
         </div>
       </div>
 
