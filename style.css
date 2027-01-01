@@ -82,24 +82,47 @@ header p {
 .screen.active {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
-.menu-group {
+.screen-nav {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
 }
 
-.menu-group label {
-  font-weight: bold;
-  font-size: 0.9rem;
-  color: var(--text-muted);
+.screen-nav h2 { font-size: 1.15rem; color: var(--accent); }
+
+.btn-back {
+  background: #334155;
+  color: var(--text-main);
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  border-radius: 8px;
 }
+
+.mode-list { display: flex; flex-direction: column; gap: 12px; }
+
+.btn-mode {
+  background: #273549;
+  color: var(--text-main);
+  border: 2px solid var(--border-color);
+  padding: 16px;
+  font-size: 1.05rem;
+  text-align: left;
+  border-radius: 12px;
+}
+
+.btn-mode:hover { border-color: var(--accent); background: #334155; }
+
+.menu-group { display: flex; flex-direction: column; gap: 8px; }
+.menu-group label { font-weight: bold; font-size: 0.9rem; color: var(--text-muted); }
 
 .btn-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
   gap: 8px;
 }
 
@@ -114,27 +137,17 @@ button {
   user-select: none;
 }
 
-button:active:not(:disabled) {
-  transform: scale(0.96);
-}
-
-button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
+button:active:not(:disabled) { transform: scale(0.96); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
 
 .btn-choice {
   background: #273549;
   color: var(--text-main);
   border: 2px solid transparent;
-  min-height: 48px;
+  min-height: 46px;
 }
 
-.btn-choice.selected {
-  border-color: var(--accent);
-  background: #334155;
-  color: var(--accent);
-}
+.btn-choice.selected { border-color: var(--accent); background: #334155; color: var(--accent); }
 
 .btn-primary {
   background: var(--accent);
@@ -142,27 +155,58 @@ button:disabled {
   font-size: 1.05rem;
   padding: 14px 20px;
   width: 100%;
-  min-height: 52px;
-}
-
-.btn-primary:hover:not(:disabled) {
-  opacity: 0.92;
+  min-height: 50px;
 }
 
 .btn-secondary {
   background: #334155;
   color: #f8fafc;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   padding: 12px 16px;
   width: 100%;
 }
 
-.btn-small {
-  padding: 6px 12px;
-  font-size: 0.8rem;
-  background: #334155;
-  color: #fff;
+.btn-small { padding: 6px 12px; font-size: 0.8rem; background: #334155; color: #fff; }
+
+.text-input {
+  width: 100%;
+  background: #273549;
+  color: var(--text-main);
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  outline: none;
 }
+
+.text-input:focus { border-color: var(--accent); }
+.join-row { display: flex; gap: 8px; }
+.hint-text { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
+
+.current-settings-summary {
+  background: var(--card-surface);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  border-left: 3px solid var(--accent);
+}
+
+.slider-header { display: flex; justify-content: space-between; align-items: center; }
+.slider-value { font-weight: bold; color: var(--accent); font-size: 1rem; }
+.range-slider { width: 100%; accent-color: var(--accent); height: 8px; cursor: pointer; }
+.slider-ticks { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); }
+
+.room-key-box {
+  background: var(--card-surface);
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  border: 1px dashed var(--accent);
+}
+
+.room-key-code { font-size: 2.2rem; font-weight: bold; letter-spacing: 0.25em; color: var(--accent); margin: 8px 0; }
+.room-status { font-size: 0.85rem; color: var(--text-muted); }
 
 .status-bar {
   display: flex;
@@ -176,6 +220,15 @@ button:disabled {
   font-size: 0.9rem;
 }
 
+.goal-badge {
+  background: #273549;
+  color: var(--accent);
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+
 .powerup-badge {
   background: linear-gradient(45deg, #7c3aed, #db2777);
   color: #fff;
@@ -187,20 +240,14 @@ button:disabled {
   animation: pulse 1.5s infinite;
 }
 
-.powerup-badge.visible {
-  display: inline-block;
-}
+.powerup-badge.visible { display: inline-block; }
 
 @keyframes pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.65; }
 }
 
-.players-board {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
+.players-board { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 .player-box {
   background: var(--card-surface);
@@ -221,24 +268,12 @@ button:disabled {
   margin-bottom: 8px;
 }
 
-.role-tag {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  font-weight: bold;
-}
-
+.role-tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; }
 .role-tag.chaser { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
 .role-tag.runner { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
-
 .player-name { font-size: 0.85rem; font-weight: bold; color: var(--text-main); }
 
-.ranks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-}
+.ranks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 
 .rank-pill {
   background: #1e293b;
@@ -252,18 +287,8 @@ button:disabled {
 .rank-pill.red { color: #fb7185; border: 1px solid rgba(225, 29, 72, 0.45); }
 .rank-pill.black { color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.45); }
 
-.action-area {
-  text-align: center;
-  padding: 16px 12px;
-  background: var(--card-surface);
-  border-radius: 10px;
-}
-
-.action-title {
-  font-size: clamp(0.95rem, 3vw, 1.1rem);
-  font-weight: bold;
-  margin-bottom: 14px;
-}
+.action-area { text-align: center; padding: 16px 12px; background: var(--card-surface); border-radius: 10px; }
+.action-title { font-size: clamp(0.95rem, 3vw, 1.1rem); font-weight: bold; margin-bottom: 14px; }
 
 .hand-cards {
   display: grid;
@@ -287,9 +312,7 @@ button:disabled {
   border: 3px solid transparent;
 }
 
-@media (hover: hover) {
-  .card-btn:hover { transform: translateY(-6px); }
-}
+@media (hover: hover) { .card-btn:hover { transform: translateY(-6px); } }
 
 .card-btn.selected {
   border-color: var(--accent);
@@ -307,22 +330,16 @@ button:disabled {
 
 .blind-box {
   text-align: center;
-  padding: 40px 16px;
+  padding: 36px 16px;
   background: #090d16;
   border-radius: 10px;
   border: 2px dashed var(--border-color);
 }
 
 .blind-box h2 { font-size: 1.25rem; margin-bottom: 10px; color: var(--accent); }
-.blind-box p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px; line-height: 1.5; }
+.blind-box p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5; }
 
-.reveal-box {
-  text-align: center;
-  padding: 18px 12px;
-  background: var(--card-surface);
-  border-radius: 10px;
-}
-
+.reveal-box { text-align: center; padding: 18px 12px; background: var(--card-surface); border-radius: 10px; }
 .countdown-text { font-size: 2.8rem; font-weight: bold; color: var(--accent); margin: 20px 0; }
 
 .reveal-cards {
@@ -405,8 +422,17 @@ button:disabled {
   background: var(--card-surface);
 }
 
-.modal-header h2 { font-size: 1.15rem; color: var(--accent); }
-.modal-close { background: transparent; color: var(--text-muted); font-size: 1.4rem; padding: 4px 10px; }
+.modal-header h2 {
+  font-size: 1.15rem;
+  color: var(--accent);
+}
+
+.modal-close {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.4rem;
+  padding: 4px 10px;
+}
 
 .modal-body {
   padding: 18px;
@@ -419,22 +445,19 @@ button:disabled {
   gap: 14px;
 }
 
-.modal-body h3 { font-size: 1rem; color: var(--accent); border-left: 4px solid var(--accent); padding-left: 8px; margin-bottom: 4px; }
-.modal-body ul { padding-left: 20px; color: #cbd5e1; }
-.modal-body li { margin-bottom: 4px; }
-
-.text-input {
-  width: 100%;
-  background: #273549;
-  color: var(--text-main);
-  border: 2px solid var(--border-color);
-  border-radius: 10px;
-  padding: 12px 14px;
-  font-size: 0.95rem;
-  outline: none;
-  transition: border-color 0.2s;
+.modal-body h3 {
+  font-size: 1rem;
+  color: var(--accent);
+  border-left: 4px solid var(--accent);
+  padding-left: 8px;
+  margin-bottom: 4px;
 }
 
-.text-input:focus {
-  border-color: var(--accent);
+.modal-body ul {
+  padding-left: 20px;
+  color: #cbd5e1;
+}
+
+.modal-body li {
+  margin-bottom: 4px;
 }
