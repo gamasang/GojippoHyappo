@@ -11,125 +11,249 @@
     <header>
       <h1>五十歩百歩</h1>
       <p>赤・黒・JOKERの3択心理戦！</p>
-      <button type="button" class="btn-rules-top" id="btn-open-rules">📖 ルール</button>
+      <button type="button" class="btn-rules-top" id="btn-open-rules-header">📖 ルール</button>
     </header>
 
-    <!-- タイトル画面 -->
-    <section id="screen-title" class="screen active">
+    <!-- 1. トップ画面 -->
+    <section id="screen-top" class="screen active">
       <div class="menu-group">
-        <label>対戦モード</label>
-        <div class="btn-row" id="mode-select">
-          <button type="button" class="btn-choice selected" data-value="CPU">1人用 (vs CPU)</button>
-          <button type="button" class="btn-choice" data-value="LOCAL">2人用 (同じ端末で対戦)</button>
+        <label>ゲームモードを選択</label>
+        <div class="mode-list">
+          <button type="button" class="btn-mode" id="goto-vscom">🤖 vsCOM（1人用）</button>
+          <button type="button" class="btn-mode" id="goto-local">👥 ローカル（2人対戦）</button>
+          <button type="button" class="btn-mode" id="goto-online">🌐 オンライン対戦</button>
+          <button type="button" class="btn-secondary" id="btn-open-rules-top">📖 ルールブック</button>
         </div>
       </div>
+    </section>
 
-      <div class="menu-group" id="cpu-options">
-        <label>CPUの強さ</label>
-        <div class="btn-row" id="cpu-level-select">
+    <!-- 2. vsCOM 設定画面 -->
+    <section id="screen-vscom" class="screen">
+      <div class="screen-nav">
+        <button type="button" class="btn-back" data-back="screen-top">← 戻る</button>
+        <h2>🤖 vsCOM 設定</h2>
+      </div>
+      <div class="menu-group">
+        <label>「あなた」の名前（空欄可）</label>
+        <input type="text" id="input-com-name" class="text-input" placeholder="あなた" maxlength="12" />
+      </div>
+      <div class="menu-group">
+        <label>COMの強さ</label>
+        <div class="btn-row" id="com-level-select">
           <button type="button" class="btn-choice" data-value="EASY">よわい</button>
           <button type="button" class="btn-choice selected" data-value="NORMAL">ふつう</button>
           <button type="button" class="btn-choice" data-value="HARD">つよい</button>
         </div>
       </div>
-
-      <div class="menu-group" id="role-options">
+      <div class="menu-group">
         <label>あなたの役割</label>
-        <div class="btn-row" id="role-select">
-          <button type="button" class="btn-choice selected" data-value="RANDOM">ジャンケン (ランダム)</button>
-          <button type="button" class="btn-choice" data-value="CHASER">追い（一致で前進）</button>
-          <button type="button" class="btn-choice" data-value="RUNNER">逃げ（不一致で前進）</button>
+        <div class="btn-row" id="com-role-select">
+          <button type="button" class="btn-choice selected" data-value="RANDOM">ランダム</button>
+          <button type="button" class="btn-choice" data-value="CHASER">追い</button>
+          <button type="button" class="btn-choice" data-value="RUNNER">逃げ</button>
         </div>
       </div>
-
-      <div class="menu-group" id="name-options">
-        <label id="p1-name-label">あなたの名前（空欄可）</label>
-        <input type="text" id="input-p1-name" class="text-input" placeholder="あなた" maxlength="12" />
-        <div id="p2-name-wrapper" style="display: none; flex-direction: column; gap: 8px; margin-top: 6px;">
-          <label>逃げの名前（空欄可）</label>
-          <input type="text" id="input-p2-name" class="text-input" placeholder="逃げ" maxlength="12" />
-        </div>
+      <div class="current-settings-summary" id="summary-vscom"></div>
+      <div class="btn-row">
+        <button type="button" class="btn-secondary" id="btn-settings-vscom">⚙️ 詳細設定</button>
+        <button type="button" class="btn-secondary" id="btn-rules-vscom">📖 ルールブック</button>
       </div>
-
-      <button type="button" class="btn-primary" id="btn-start">ゲーム開始</button>
-      <button type="button" class="btn-secondary" id="btn-open-rules-main">📖 ルール・遊び方を見る</button>
+      <button type="button" class="btn-primary" id="btn-start-vscom">スタート</button>
     </section>
 
-    <!-- メインゲーム画面 -->
+    <!-- 3. ローカル対戦 設定画面 -->
+    <section id="screen-local" class="screen">
+      <div class="screen-nav">
+        <button type="button" class="btn-back" data-back="screen-top">← 戻る</button>
+        <h2>👥 ローカル対戦 設定</h2>
+      </div>
+      <div class="menu-group">
+        <label>先に選ぶ「逃げプレイヤー」の名前（空欄可）</label>
+        <input type="text" id="input-local-runner" class="text-input" placeholder="逃げ" maxlength="12" />
+      </div>
+      <div class="menu-group">
+        <label>後に選ぶ「追いプレイヤー」の名前（空欄可）</label>
+        <input type="text" id="input-local-chaser" class="text-input" placeholder="追い" maxlength="12" />
+      </div>
+      <div class="current-settings-summary" id="summary-local"></div>
+      <div class="btn-row">
+        <button type="button" class="btn-secondary" id="btn-settings-local">⚙️ 詳細設定</button>
+        <button type="button" class="btn-secondary" id="btn-rules-local">📖 ルールブック</button>
+      </div>
+      <button type="button" class="btn-primary" id="btn-start-local">スタート</button>
+    </section>
+
+    <!-- 4. オンライン ロビー画面 -->
+    <section id="screen-online" class="screen">
+      <div class="screen-nav">
+        <button type="button" class="btn-back" data-back="screen-top">← 戻る</button>
+        <h2>🌐 オンライン対戦</h2>
+      </div>
+      <div class="menu-group">
+        <label>「あなた」の名前（空欄可）</label>
+        <input type="text" id="input-online-name" class="text-input" placeholder="あなた" maxlength="12" />
+      </div>
+      <div class="menu-group">
+        <button type="button" class="btn-primary" id="btn-random-match">🎲 ランダムマッチング</button>
+        <p class="hint-text">※ランダムマッチングはデフォルトルールで対戦します</p>
+      </div>
+      <div class="menu-group">
+        <button type="button" class="btn-secondary" id="btn-create-private">🏠 プライベートルームを作る</button>
+      </div>
+      <div class="menu-group">
+        <label>プライベートルームに入る</label>
+        <div class="join-row">
+          <input type="text" id="input-room-key" class="text-input" placeholder="ルームキー6桁" maxlength="6" />
+          <button type="button" class="btn-choice" id="btn-join-private" style="min-width: 100px;">入室</button>
+        </div>
+      </div>
+      <button type="button" class="btn-secondary" id="btn-rules-online">📖 ルールブック</button>
+    </section>
+
+    <!-- 4-B. プライベートルーム画面 -->
+    <section id="screen-private-room" class="screen">
+      <div class="screen-nav">
+        <button type="button" class="btn-back" data-back="screen-online">← 退室する</button>
+        <h2>🏠 プライベートルーム</h2>
+      </div>
+      <div class="room-key-box">
+        <span style="font-size: 0.85rem; color: var(--text-muted);">ルームキー（相手に共有）</span>
+        <div class="room-key-code" id="display-room-key">------</div>
+        <div class="room-status" id="private-room-status">参加者を待っています...（現在 1/2人）</div>
+      </div>
+      <div class="current-settings-summary" id="summary-private"></div>
+      <div class="btn-row">
+        <button type="button" class="btn-secondary" id="btn-settings-private">⚙️ 詳細設定</button>
+        <button type="button" class="btn-secondary" id="btn-rules-private">📖 ルールブック</button>
+      </div>
+      <button type="button" class="btn-primary" id="btn-start-private" disabled>スタート（参加者待ち）</button>
+    </section>
+
+    <!-- 4-C. ランダムマッチング画面 -->
+    <section id="screen-random-match" class="screen">
+      <div class="screen-nav">
+        <button type="button" class="btn-back" data-back="screen-online">← キャンセル</button>
+        <h2>🎲 ランダムマッチング</h2>
+      </div>
+      <div class="blind-box">
+        <h2>対戦相手を探しています...</h2>
+        <p>マッチング成立後、ジャンケンで勝った方が「追い / 逃げ」を選択します。<br>（※オンライン通信は次期実装予定）</p>
+      </div>
+    </section>
+
+    <!-- 5. 詳細設定画面 -->
+    <section id="screen-settings" class="screen">
+      <div class="screen-nav">
+        <h2>⚙️ 詳細設定</h2>
+      </div>
+      <div class="menu-group">
+        <div class="slider-header">
+          <label for="range-goal">ゴール位置（クリア条件）</label>
+          <span class="slider-value" id="label-goal-val">K (13)</span>
+        </div>
+        <input type="range" id="range-goal" class="range-slider" min="2" max="13" value="13" />
+        <div class="slider-ticks"><span>2</span><span>5</span><span>8</span><span>J</span><span>K</span></div>
+      </div>
+      <div class="menu-group">
+        <label>JOKER強化（相手が指定位置以上で自分の低い色+1）</label>
+        <div class="btn-row" id="joker-boost-select">
+          <button type="button" class="btn-choice selected" data-value="OFF">OFF（デフォルト）</button>
+          <button type="button" class="btn-choice" data-value="ON">ON</button>
+        </div>
+      </div>
+      <div class="menu-group" id="joker-boost-pos-group" style="display: none;">
+        <div class="slider-header">
+          <label for="range-boost">JOKER強化位置（2〜ゴール位置）</label>
+          <span class="slider-value" id="label-boost-val">K (13)</span>
+        </div>
+        <input type="range" id="range-boost" class="range-slider" min="2" max="13" value="13" />
+      </div>
+      <div class="menu-group">
+        <label>役割決め（オンライン・カスタム時）</label>
+        <div class="btn-row" id="role-method-select">
+          <button type="button" class="btn-choice selected" data-value="RPS">ジャンケン（勝者が選択）</button>
+          <button type="button" class="btn-choice" data-value="RANDOM">ランダム</button>
+        </div>
+      </div>
+      <button type="button" class="btn-secondary" id="btn-rules-settings">📖 ルールブック</button>
+      <div class="btn-row">
+        <button type="button" class="btn-secondary" id="btn-settings-cancel">やめる（破棄）</button>
+        <button type="button" class="btn-primary" id="btn-settings-save">決定（保存）</button>
+      </div>
+    </section>
+
+    <!-- 6. メインゲーム画面 -->
     <section id="screen-game" class="screen">
       <div class="status-bar">
         <span id="turn-display" style="font-weight:bold;">ターン 1</span>
-        <span id="powerup-badge" class="powerup-badge">🔥 終盤JOKER強化有効</span>
-        <button type="button" id="btn-quit" class="btn-small">タイトルへ</button>
+        <span id="goal-display" class="goal-badge">ゴール: K</span>
+        <span id="powerup-badge" class="powerup-badge">🔥 JOKER強化有効</span>
+        <button type="button" id="btn-quit" class="btn-small">終了</button>
       </div>
-
       <div class="players-board">
-        <div class="player-box chaser">
-          <div class="role-header">
-            <span class="role-tag chaser">追い（一致で前進）</span>
-            <span class="player-name" id="chaser-name">あなた</span>
-          </div>
-          <div class="ranks">
-            <div class="rank-pill red" id="chaser-red">♥ A</div>
-            <div class="rank-pill black" id="chaser-black">♠ A</div>
-          </div>
-        </div>
-
         <div class="player-box runner">
           <div class="role-header">
             <span class="role-tag runner">逃げ（不一致で前進）</span>
-            <span class="player-name" id="runner-name">CPU</span>
+            <span class="player-name" id="runner-name">逃げ</span>
           </div>
           <div class="ranks">
             <div class="rank-pill red" id="runner-red">♦ A</div>
             <div class="rank-pill black" id="runner-black">♣ A</div>
           </div>
         </div>
+        <div class="player-box chaser">
+          <div class="role-header">
+            <span class="role-tag chaser">追い（一致で前進）</span>
+            <span class="player-name" id="chaser-name">追い</span>
+          </div>
+          <div class="ranks">
+            <div class="rank-pill red" id="chaser-red">♥ A</div>
+            <div class="rank-pill black" id="chaser-black">♠ A</div>
+          </div>
+        </div>
       </div>
-
       <div id="phase-container"></div>
-
       <div class="log-box" id="battle-log"></div>
     </section>
   </div>
 
-  <!-- ルールモーダル -->
+  <!-- ルールブックモーダル -->
   <div class="modal-overlay" id="rules-modal">
     <div class="modal-content">
       <div class="modal-header">
-        <h2>📖 『五十歩百歩』ルール説明</h2>
+        <h2>📖 『五十歩百歩』ルールブック</h2>
         <button type="button" class="modal-close" id="btn-close-rules">✕</button>
       </div>
       <div class="modal-body">
         <div>
           <h3>1. 勝利条件</h3>
-          <p>赤と黒の2つの数字を「A → 2 → … → K」と進めていき、<strong>どちらか一方の「K」を出して判定に成功（クリア）した方</strong>の勝ちです。</p>
+          <p>赤と黒の2つの数字を「A → 2 → …」と進めていき、<strong>どちらか一方の「ゴール位置（初期設定はK）」を出して判定に成功（クリア）した方</strong>の勝ちです。</p>
         </div>
         <div>
-          <h3>2. 手札と基本の流れ</h3>
+          <h3>2. 手札と基本進行</h3>
           <ul>
-            <li>お互い常に<strong>「赤」「黒」「JOKER」の3枚</strong>を持っています。</li>
-            <li>同時に1枚を選んで場に出し、同じ種類か違う種類かで勝敗が決まります（出したカードは手札に戻ります）。</li>
+            <li>お互い常に<strong>「赤」「黒」「JOKER」の3枚</strong>を持ち、同時に1枚を出します（出したカードは手札に戻ります）。</li>
+            <li>ローカル対戦では<strong>「逃げ」が先に選び、「追い」が後に選びます</strong>。</li>
           </ul>
         </div>
         <div>
           <h3>3. 「追い」と「逃げ」の判定</h3>
           <ul>
             <li><strong>【同じ種類が出た場合】→「追い」の成功！</strong><br>
-            ・赤同士／黒同士：<strong>追い</strong>のその色の数字が <strong>+1</strong> 前進。<br>
-            ・JOKER同士：<strong>逃げ</strong>の一番進んでいる色を <strong>-2</strong> 後退（A未満にはならない）。</li>
+            ・赤同士／黒同士：<strong>追い</strong>のその色が <strong>+1</strong> 前進し、さらに<strong>逃げのその色が -1 後退</strong>します。<br>
+            ・JOKER同士：<strong>逃げの赤・黒の両方が -1 後退</strong>します（追いは変化なし）。</li>
             <li><strong>【違う種類が出た場合】→「逃げ」の成功！</strong><br>
-            ・逃げが赤／黒を出していた：<strong>逃げ</strong>のその色の数字が <strong>+1</strong> 前進。<br>
-            ・逃げがJOKERを出していた：<strong>追い</strong>の一番進んでいる色を <strong>-1</strong> 後退（A未満にはならない）。</li>
+            ・逃げが赤／黒を出していた：<strong>逃げ</strong>のその色が <strong>+1</strong> 前進します（追いは変化なし）。<br>
+            ・逃げがJOKERを出していた：<strong>追い</strong>の一番進んでいる色が <strong>-1</strong> 後退します（逃げは変化なし）。</li>
           </ul>
         </div>
         <div>
-          <h3>4. 終盤JOKER強化（逆転ルール）</h3>
-          <p>相手が<strong>「J・Q・K」のいずれか</strong>を持っている状態でJOKER効果を発動すると、相手を後退させるだけでなく、<strong>自分の数字が低い方の色も +1 前進</strong>します！</p>
+          <h3>4. オプション：JOKER強化（初期設定OFF）</h3>
+          <p>詳細設定でONにすると、相手が「JOKER強化位置」以上に到達している時にJOKER効果を発動した場合、<strong>自分の低い方の色も +1 前進</strong>します。</p>
         </div>
         <div>
-          <h3>5. 補足（同点時の対象選択）</h3>
-          <p>相手の赤と黒が同じ数字で並んでいる時にマイナス効果を発動した場合、<strong>発動した側の「数字が低い方の色」と同じ色</strong>が自動で選ばれます（全員すべて同じ数字ならランダム）。</p>
+          <h3>5. 補足（下限と同点判定）</h3>
+          <p>マイナスを受けても<strong>「A」未満には戻りません</strong>。逃げがJOKERで追いの一番進んでいる色を後退させる際、赤と黒が同点なら「逃げの低い方の色」と同じ色が選ばれます（全員同点ならランダム）。</p>
         </div>
         <button type="button" class="btn-primary" id="btn-close-rules-bottom">閉じる</button>
       </div>
